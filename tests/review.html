@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЭФИР · Реестр побочных заданий</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1450px;background:#0a141f;color:#e3edf7;font:15px/1.48 system-ui;padding:20px}
+h1,h2,p{margin:5px 0 12px}h1{font-size:26px}h2{font-size:19px}small,code{color:#a1bccf}header{position:sticky;top:0;padding:12px 0;background:#0a141ff5;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{padding:9px;border-radius:4px;background:#172b3b;color:white;border:1px solid #456681;font:inherit;max-width:100%}input{flex:1}
+article{border:1px solid #294156;border-radius:6px;padding:17px;margin:12px 0;background:#102131;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;min-width:800px}th,td{text-align:center;border-bottom:1px solid #2d475b;padding:8px}td:first-child,th:first-child{text-align:left;width:39%}th{font-size:13px;color:#a6cdea}b{color:#89e5bb}em{color:#ffc270;font-style:normal}summary,button{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{text-align:center}#count{margin-left:auto}details{margin-top:7px}.scroll{overflow:auto}
+</style>
+<small>ЭФИР　/　SPT 5.0.0　/　ПРОВЕРКА БАЛАНСА</small>
+<h1>Побочные задания</h1>
+<p>«Установлено» — конфигурация рабочей игры. Две колонки проекта показывают Story / Speedrun до и после исключений. Справа предложения для согласования. <b>Зелёным</b> отмечены применённые исключения. Прочие предложения в игру не передаются.</p>
+<p>Поиск и передача одной партии не складываются. Для Slaughterhouse «3 всего» означает один общий счётчик. Статус «Вне каталога» включает скрытые и служебные записи. Названия и цели приведены на языке игрового журнала.</p>
+<header><input id="query" placeholder="Название, предмет или ID"><select id="trader"></select><select id="map"></select><select id="status"></select><button id="clear">Сбросить</button><span id="count"></span></header>
+<main></main><footer><button id="more">Показать ещё</button></footer>
+<script>
+const rows=/*ROWS*/;
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+for(const [id,label,arr] of [['trader','Все торговцы',rows.map(r=>r.trader)],['map','Все локации',rows.flatMap(r=>r.maps)],['status','Все решения',rows.map(r=>r.status)]]){
+ $(id).add(new Option(label,''));
+ for(const v of [...new Set(arr)].sort())$(id).add(new Option(v,v));
+}
+const texts=rows.map(r=>[r.id,r.trader,r.title,r.notes,...r.goals.flatMap(g=>[g.text,g.items,g.id])].join(' ').toLowerCase());
+let limit=24;
+function card(r){
+ const lines=r.goals.map(g=>'<tr><td>'+esc(g.text)+'<br><small>'+esc(g.items||g.kind)+'</small></td>'+
+ [g.original,g.live,g.before,g.actual,g.story,g.speed].map((n,i)=>'<td>'+(i===4&&g.approved||i===5&&g.speedApproved?'<b>'+esc(n)+'</b>':esc(n))+'</td>').join('')+'</tr>').join('');
+ return '<article><small>'+esc(r.trader+'　 /　'+r.maps.join(', '))+'　 ·　<em>'+esc(r.status)+'</em></small><h2>'+esc(r.title)+'　<code>'+esc(r.id)+'</code></h2>'+
+ '<p>'+esc(r.notes)+'</p><div class="scroll"><table><tr><th>Цель</th><th>SPT</th><th>Установлено</th><th>Проект до</th><th>Проект сейчас</th><th>Story</th><th>Speedrun</th></tr>'+lines+'</table></div>'+
+ (!lines?'<p>Нет явных условий завершения.</p>':'')+'<p>Доступ · '+esc(r.start.join(' · ')||'Нет явного условия старта')+'<br>Провал и ограничения · '+esc(r.risk.join(' · ')||'Нет явного конфликта в шаблоне')+'</p>'+
+ '<details><summary>Описание и исходные условия SPT</summary><p>'+esc(r.brief)+'</p><pre>'+esc(JSON.stringify({start:r.dependencies,fail:r.fail,finish:r.goals.map(g=>g.source)},null,2))+'</pre></details></article>';
+}
+function render(){
+ const q=$('query').value.toLowerCase().trim();
+ const list=rows.filter((r,i)=>texts[i].includes(q)&&(!$('trader').value||r.trader===$('trader').value)&&(!$('map').value||r.maps.includes($('map').value))&&(!$('status').value||r.status===$('status').value));
+ $('count').textContent=list.length+' из '+rows.length;
+ document.querySelector('main').innerHTML=list.slice(0,limit).map(card).join('');
+ $('more').hidden=list.length<=limit;
+}
+document.querySelector('header').oninput=()=>{limit=24;render()};
+$('clear').onclick=()=>{document.querySelectorAll('input,select').forEach(e=>e.value='');limit=24;render()};
+$('more').onclick=()=>{limit+=24;render()};render();
+</script></html>

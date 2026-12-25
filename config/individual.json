@@ -1,0 +1,72 @@
+{
+  "5b47891f86f7744d1b23c571": {"objectives": {
+      "5b4789b586f7744d190d8f43": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"59e3639286f7741777737013"},
+      "5b478a0986f7744d190d8f46": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"573478bc24597738002c6175"},
+      "6a576acbc13842ba359b767f": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"5bc9bc53d4351e00367fbcee"},
+      "5b478a3786f77470315db7fa": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"59e3658a86f7741776641ac4"},
+      "62a70058ec21e50cad3b6709": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"62a09cfe4f842e1bd12da3e4"},
+      "5b478a8486f7744d1c35328b": {"kind":"HandoverItem","original":2,"story":1,"speedrun":1,"targets":"59faf7ca86f7740dbe19f6c2"}
+    }},
+  "5e381b0286f77420e3417a74": {"objectives": {
+      "5e38261886f77429853af26c": {"kind":"FindItem","original":5,"story":2,"speedrun":1,"targets":"5e2af4d286f7746d4159f07a"},
+      "5e382fef86f7741e53790d40": {"kind":"HandoverItem","original":5,"story":2,"speedrun":1,"targets":"5e2af4d286f7746d4159f07a"},
+      "5e382b6986f7741b72695045": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af4a786f7746d3f3c3400"},
+      "5e38356d86f7742993306cac": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af4a786f7746d3f3c3400"},
+      "5e382d6386f77429a01f82fb": {"kind":"FindItem","original":3,"story":2,"speedrun":1,"targets":"5c12688486f77426843c7d32"},
+      "5e3835e886f77429910d4465": {"kind":"HandoverItem","original":3,"story":2,"speedrun":1,"targets":"5c12688486f77426843c7d32"}
+    }},
+  "5e383a6386f77465910ce1f3": {"objectives": {
+      "5e383a6386f77465910ce1f4": {"kind":"FindItem","original":5,"story":2,"speedrun":1,"targets":"5e2af4d286f7746d4159f07a"},
+      "5e383a6386f77465910ce1f5": {"kind":"HandoverItem","original":5,"story":2,"speedrun":1,"targets":"5e2af4d286f7746d4159f07a"},
+      "5e383a6386f77465910ce1f6": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af4a786f7746d3f3c3400"},
+      "5e383a6386f77465910ce1f7": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af4a786f7746d3f3c3400"},
+      "5e383a6386f77465910ce1f8": {"kind":"FindItem","original":3,"story":2,"speedrun":1,"targets":"5c12688486f77426843c7d32"},
+      "5e383a6386f77465910ce1f9": {"kind":"HandoverItem","original":3,"story":2,"speedrun":1,"targets":"5c12688486f77426843c7d32"}
+    }},
+  "5e4d4ac186f774264f758336": {"objectives": {
+      "5e4d4ac186f774264f758337": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af47786f7746d404f3aaa"},
+      "5e4d4ac186f774264f758338": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af47786f7746d404f3aaa"},
+      "5e4d4ac186f774264f758339": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af41e86f774755a234b67"},
+      "5e4d4ac186f774264f75833a": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af41e86f774755a234b67"},
+      "5e4d4ac186f774264f75833b": {"kind":"FindItem","original":5,"story":2,"speedrun":1,"targets":"5e2af29386f7746d4159f077"},
+      "5e4d4ac186f774264f75833c": {"kind":"HandoverItem","original":5,"story":2,"speedrun":1,"targets":"5e2af29386f7746d4159f077"}
+    }},
+  "5e4d515e86f77438b2195244": {"objectives": {
+      "5e4d515e86f77438b2195245": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af47786f7746d404f3aaa"},
+      "5e4d515e86f77438b2195246": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af47786f7746d404f3aaa"},
+      "5e4d515e86f77438b2195247": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5e2af41e86f774755a234b67"},
+      "5e4d515e86f77438b2195248": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5e2af41e86f774755a234b67"},
+      "5e4d515e86f77438b2195249": {"kind":"FindItem","original":5,"story":2,"speedrun":1,"targets":"5e2af29386f7746d4159f077"},
+      "5e4d515e86f77438b219524a": {"kind":"HandoverItem","original":5,"story":2,"speedrun":1,"targets":"5e2af29386f7746d4159f077"}
+    }},
+  "60e71dc67fcf9c556f325056": {"objectives": {
+      "60e73333465ea8368012cc5b": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5d40407c86f774318526545a"},
+      "60e73397479eef59b01b0bd5": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5d40407c86f774318526545a"},
+      "60e733590367e10a450f7805": {"kind":"FindItem","original":10,"story":2,"speedrun":1,"targets":"5d403f9186f7743cac3f229b"},
+      "60e733b80367e10a450f7807": {"kind":"HandoverItem","original":10,"story":2,"speedrun":1,"targets":"5d403f9186f7743cac3f229b"},
+      "60f028268b669d08a35bfad8": {"kind":"FindItem","original":3,"story":2,"speedrun":1,"targets":"5d1b33a686f7742523398398"},
+      "60f0284e8b669d08a35bfada": {"kind":"HandoverItem","original":3,"story":2,"speedrun":1,"targets":"5d1b33a686f7742523398398"},
+      "62a700fb7230237f257cac2e": {"kind":"FindItem","original":20,"story":2,"speedrun":1,"targets":"62a09f32621468534a797acb"},
+      "62a70110eb3cb46d9a0bba78": {"kind":"HandoverItem","original":20,"story":2,"speedrun":1,"targets":"62a09f32621468534a797acb"}
+    }},
+  "63a9b36cc31b00242d28a99f": {"objectives": {
+      "63a9b3d7813bba58a50c9ee9": {"kind":"CounterCreator","original":10,"story":1,"targets":"factory4_day"},
+      "63a9b41dad5cc12f22162022": {"kind":"CounterCreator","original":10,"story":1,"targets":"TarkovStreets"},
+      "63a9b45bda7999196148ba5f": {"kind":"CounterCreator","original":10,"story":1,"targets":"Lighthouse"},
+      "63a9b557da7999196148ba61": {"kind":"CounterCreator","original":10,"story":1,"targets":"Shoreline"},
+      "63a9b5f064b9631d9178276b": {"kind":"CounterCreator","original":10,"story":1,"targets":"RezervBase"},
+      "65e0a329893b7bf535c6a9fd": {"kind":"CounterCreator","original":10,"story":1,"targets":"Sandbox,Sandbox_high"}
+    }, "speedrunTotal": 3},
+  "6613f3007f6666d56807c929": {"objectives": {
+      "6616819ac7c53d7769413d9c": {"kind":"HandoverItem","original":50,"story":5,"targets":"64a536392d2c4e6e970f4121,5ca20d5986f774331e7c9602,5c0e746986f7741453628fe5,5ab8dab586f77441cd04f2a2,59e7643b86f7742cbf2c109a,69b10ebfde4dda4a140bddb8,68a986615db8a4a66404ff9a"}
+    }},
+  "6613f307fca4f2f386029409": {"objectives": {
+      "661681edabe376e7d6eab98f": {"kind":"HandoverItem","original":50,"story":5,"targets":"628baf0b967de16aab5a4f36,618cfae774bb2d036a049e7c,6038b4ca92ec1c3103795a0d,6038b4b292ec1c3103795a0b,5e9dcf5986f7746c417435b3,5e9db13186f7742f845ee9d3,5e4abc6786f77406812bd572,5e4abb5086f77406975c9342,67458794e21e5d724e066976,68bee2b431902bb4d90c3a2a,69b124822c6ed131290d921f,69cfc2d7a9102bdca0080070"}
+    }},
+  "66151401efb0539ae10875ae": {"objectives": {
+      "66168239957ac58c30b29135": {"kind":"HandoverItem","original":50,"story":5,"targets":"64a536392d2c4e6e970f4121,5ca20d5986f774331e7c9602,5c0e746986f7741453628fe5,5ab8dab586f77441cd04f2a2,59e7643b86f7742cbf2c109a,69b10ebfde4dda4a140bddb8,68a986615db8a4a66404ff9a"}
+    }},
+  "6615141bfda04449120269a7": {"objectives": {
+      "661682aed31d408548016468": {"kind":"HandoverItem","original":50,"story":5,"targets":"628baf0b967de16aab5a4f36,618cfae774bb2d036a049e7c,6038b4ca92ec1c3103795a0d,6038b4b292ec1c3103795a0b,5e9dcf5986f7746c417435b3,5e9db13186f7742f845ee9d3,5e4abc6786f77406812bd572,5e4abb5086f77406975c9342,67458794e21e5d724e066976,68bee2b431902bb4d90c3a2a,69b124822c6ed131290d921f,69cfc2d7a9102bdca0080070"}
+    }}
+}

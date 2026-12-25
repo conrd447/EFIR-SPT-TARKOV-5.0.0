@@ -1,0 +1,21 @@
+﻿{
+  "maps":{"Sandbox":"Ground Zero","Sandbox_start":"Ground Zero","Sandbox_high":"Ground Zero","Interchange":"Interchange","Woods":"Woods","bigmap":"Customs"},
+  "chapter":"68cbd33676fe74b1e80bfd91",
+  "contracts":[
+    {"id":"6895bbb0e7dac53c7c08797b","icon":"exit","note":"68cbcfb02cdee534ad02d212 questNoteText"},
+    {"id":"657315df034d76585f032e01","icon":"aim"},
+    {"id":"5936d90786f7742b1420ba5b","icon":"aim"},
+    {"id":"657315ddab5a49b71f098853","icon":"med"},
+    {"id":"657315e4a6af4ab4b50f3459","icon":"file"},
+    {"id":"657315e270bb0b8dba00cc48","icon":"car"},
+    {"id":"657315e1dccd301f1301416a","icon":"box"},
+    {"id":"6895bf0872e2151e9e0a59fa","icon":"exit","note":"68cbdaac76fe74b1e80bfd98 questNoteText","noteFrom":"6895bbb0e7dac53c7c08797b"}
+  ],
+  "rules":[],
+  "changes":[
+    {"quest":"657315df034d76585f032e01","condition":"6a54a310b22ea41cf1c54a20","kind":"CounterCreator","from":5,"to":2},
+    {"quest":"5936d90786f7742b1420ba5b","condition":"5967379186f77463860dadd6","kind":"CounterCreator","from":5,"to":2},
+    {"quest":"657315ddab5a49b71f098853","condition":"65817bf31404f3565aef9fec","kind":"HandoverItem","from":3,"to":1}
+  ]
+}
+

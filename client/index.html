@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>EFIR</title>
+<style>html{background:#060e18;min-height:100%}body{min-height:100vh}.portrait.anonymous{filter:none}/*STYLE*/</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<pattern id="win" width="13" height="10" patternUnits="userSpaceOnUse"><path fill="#9cc5eb" opacity=".32" d="M1 1h7v4H1z"/></pattern>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#214465"/><stop offset="1" stop-color="#a8c8dd"/></linearGradient>
+<symbol id="tower" viewBox="0 0 64 64"><path d="M19 61 32 19 45 61M22 51l17-11-12-8m15 19L25 40l12-8M22 28a14 14 0 0 1 0-20m20 0a14 14 0 0 1 0 20M16 34a22 22 0 0 1 0-31m32 0a22 22 0 0 1 0 31"/><circle cx="32" cy="18" r="3"/></symbol>
+<symbol id="aim" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 0v10m0 12v10M0 16h10m12 0h10"/><circle cx="16" cy="16" r="2"/></symbol>
+<symbol id="med" viewBox="0 0 32 32"><rect x="2" y="7" width="28" height="22" rx="3"/><path d="M10 7V3h12v4M16 11v14m-7-7h14"/></symbol>
+<symbol id="file" viewBox="0 0 32 32"><path d="M5 2h15l7 7v21H5ZM19 2v8h8M10 16h12m-12 6h9"/></symbol>
+<symbol id="car" viewBox="0 0 32 32"><path d="M2 25V15l5-9h18l5 9v10H2Zm1-11h26M6 25v4m20-4v4M6 19h5m10 0h5"/></symbol>
+<symbol id="box" viewBox="0 0 32 32"><path d="M2 8l14-6 14 6v16l-14 6-14-6ZM2 8l14 6 14-6M16 14v16M9 5l14 6v7"/></symbol>
+<symbol id="exit" viewBox="0 0 32 32"><path d="M17 7V3H4v26h13v-4m-6-9h19l-7-7m7 7-7 7"/></symbol>
+<symbol id="city" viewBox="0 0 800 150">
+<rect width="800" height="150" fill="url(#sky)"/>
+<circle cx="584" cy="58" r="29" fill="#d0dfec" opacity=".34"/>
+<path d="M0 92h50V53h70v38h24V71h70v36h23V51h33V35h21v55h18V67h30v32h55V58h27v34h92V81h52v10h59V35h37v64h54V87h55v63H0" fill="#486985"/>
+<g fill="#203c55"><path id="blocks" d="M0 17h57v53h29V37h76v85h44V88h30v34h85v-17h39V28h57V17h40v76h18V70h45v40h68V92h57V58h40V12h77v40h38v100H0Z"/><use href="#blocks" fill="url(#win)"/></g>
+<g stroke="#142c40" stroke-width="2" fill="none"><path d="M155 0q260 170 560 11M155 0q240 140 560 11M255 128V25h-32l67-18 59 18H240m50-18v18m44 0v20M30 48V0M713 31V0"/><use href="#tower" x="505" y="14" width="130" height="130"/></g>
+<path fill="#0b1c2a" d="M0 99h70v12h50v-9h20v18h66v17h91v-9h88v14h85v-21h80v4h114v-18h74v-8h62v51H0"/>
+</symbol></defs></svg>
+<header><svg class="logo"><use href="#tower"/></svg><div><strong>EFIR</strong><div>Tarkov local radio network</div></div>
+<div class="signal">▂ ▄ ▆ █　 Signal stable</div><time></time></header>
+<nav id="tabs"></nav>
+<main><aside id="filters"></aside><section id="list"></section><article id="detail"></article></main>
+<footer><span>◈　TASKS　 /　 EFIR</span><span id="notice" role="status">Offline demo · Progress lasts until reload</span><button id="reset">Reset demo</button></footer>
+<script>const cards=/*DATA*/;
+const portraits=/*PORTRAITS*/;
+function portrait(c,name){
+ if(name==='Unknown Contact'||name==='Неизвестный контакт')return '<img class="portrait anonymous" alt="'+esc(name)+'" src="'+portraits.unknown+'">';
+ return name && name!=='Radio channel' && portraits[c.trader]?
+  '<img class="portrait" alt="'+esc(name)+'" src="'+portraits[c.trader]+'">':icon(c);
+}
+function meter(n){
+ return '<small class="meter"><progress max="100" value="'+n+'"></progress> '+n+'%</small>';
+}
+document.addEventListener('wheel',e=>{
+ if(window.vuplex||e.ctrlKey)return;
+ const panel=e.target.closest('section,aside,article');
+ if(panel && panel.scrollHeight>panel.clientHeight && e.deltaY){
+  e.preventDefault();
+  panel.scrollTop+=e.deltaY*(e.deltaMode?48:2.5);
+ }
+},{passive:false});
+// The English journal uses bold text. Keep all other markup escaped.
+const briefText=text=>esc(text).replaceAll('&lt;b&gt;','<b>').replaceAll('&lt;/b&gt;','</b>');
+/*SCRIPT*/</script></body></html>

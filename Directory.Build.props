@@ -1,0 +1,15 @@
+﻿<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SptRoot>$(MSBuildThisFileDirectory)..\SPT_Runtime</SptRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Efir.Client'">
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="$(SptRoot)\SPTarkov.Server.Core.dll;$(SptRoot)\SPTarkov.DI.dll;$(SptRoot)\SPTarkov.Common.dll;$(SptRoot)\SemanticVersioning.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
+

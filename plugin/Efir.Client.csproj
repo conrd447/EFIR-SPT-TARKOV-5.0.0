@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <RadioPage Condition="'$(RadioPage)' == ''">../out/Compact.html</RadioPage>
+    <Bep>$(MSBuildThisFileDirectory)..\..\BepInEx</Bep>
+    <Lib>$(Bep)\interop</Lib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Bep)\core\0Harmony.dll;$(Lib)\UnityEngine.AudioModule.dll" Private="false"/>
+    <Reference Include="$(Bep)\plugins\sptushonka\SPTushonka.Common.dll" Private="false"/>
+    <Reference Include="$(Lib)\UnityEngine.ScreenCaptureModule.dll" Private="false"/>
+    <Reference Include="$(Bep)\core\BepInEx.Core.dll;$(Bep)\core\BepInEx.Unity.IL2CPP.dll;$(Bep)\core\Il2CppInterop.Runtime.dll;$(Lib)\Assembly-CSharp.dll;$(Lib)\Il2Cppmscorlib.dll;$(Lib)\Sirenix.Serialization.dll;$(Lib)\UnityEngine.CoreModule.dll;$(Lib)\UnityEngine.UIModule.dll;$(Lib)\Vuplex.WebView.dll;$(Lib)\UnityEngine.UI.dll;$(Lib)\UnityEngine.TextRenderingModule.dll;$(Lib)\Diz.Binding.dll;$(Lib)\Comfort.dll;$(Lib)\BitPacking.dll;$(Lib)\Il2CppSystem.Core.dll">
+      <Private>false</Private>
+    </Reference>
+    <EmbeddedResource Include="$(RadioPage)" LogicalName="Efir.Live.html"/>
+    <EmbeddedResource Include="../out/Compact.json" LogicalName="Efir.Radio.json"/>
+  </ItemGroup>
+</Project>

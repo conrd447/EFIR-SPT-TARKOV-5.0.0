@@ -1,0 +1,175 @@
+<!-- EFIR only: shared by the embedded game terminal and offline preview. -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+ <defs>
+  <filter id="cold-shadows" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+   <!-- Limit steel tones to low-chroma backgrounds and cool fabric.
+        Positive red/green and red/blue separation protects even shaded skin. -->
+   <feColorMatrix in="SourceGraphic" type="saturate" values=".82" result="natural"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" values="
+    0 0 0 0 0
+    0 0 0 0 0
+    0 0 0 0 0
+    6.4 -4.4 -2 0 -.045" result="warm"/>
+   <feColorMatrix in="SourceGraphic" type="saturate" values=".37"/>
+   <feComponentTransfer>
+    <feFuncR type="table" tableValues=".009 .086 .196 .316 .449 .58 .724 .867 .994"/>
+    <feFuncG type="table" tableValues=".02 .112 .233 .366 .488 .62 .753 .877 .995"/>
+    <feFuncB type="table" tableValues=".043 .163 .302 .439 .558 .681 .793 .897 1"/>
+   </feComponentTransfer>
+   <feComposite in2="warm" operator="out"/>
+   <feComposite in2="natural" operator="over"/>
+  </filter>
+  <!-- One tracking tear. Work on a thin strip for two frames, otherwise no SVG pass. -->
+  <filter id="tracking" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+   <feFlood id="slice" x="0%" y="30%" width="100%" height="1%" result="band"/>
+   <feComposite in="SourceGraphic" in2="band" operator="in" result="strip"/>
+   <feOffset id="redshift" in="strip" dx="3"/>
+   <feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+   <feOffset id="blueshift" in="strip" dx="2"/>
+   <feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+   <feBlend in2="red" mode="screen"/>
+   <feComponentTransfer><feFuncA id="tear-alpha" type="linear" slope=".65"/></feComponentTransfer>
+   <feComposite in2="SourceGraphic" operator="over"/>
+  </filter>
+ </defs>
+</svg>
+<style>
+.portrait:not(.anonymous){filter:url(#cold-shadows)}
+#tracking-layer{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none;opacity:var(--terminal,0)}
+html.tracking{filter:url(#tracking)}
+.banner:after{display:none}
+body::after,#modes[open]::after{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+ opacity:var(--terminal,0);
+ background:
+  repeating-linear-gradient(0deg,#01040b32 0 1px,#9fcaff08 1px 2px,transparent 2px 4px),
+  linear-gradient(178deg,#a8d1ff0b,transparent 27%,#01081110 49%,#aacfff08 69%,transparent),
+  radial-gradient(ellipse at 50% 45%,transparent 49%,#01061048 100%),
+  radial-gradient(ellipse at 50% 0%,#8abaff12,transparent 72%);
+ box-shadow:inset 0 0 36px #85baff12;
+}
+body:has(#modes[open])::after{content:none}
+header strong,h1,h2,.good,.primary,.on{ text-shadow:0 0 5px rgba(154,205,255,var(--bloom,0)) }
+progress{box-shadow:0 0 5px rgba(159,216,255,var(--bloom,0))}
+html[data-terminal-off] body::after,html[data-terminal-off] #modes[open]::after{content:none!important}
+.signal{cursor:pointer;text-decoration:underline dotted #8eb6d277;text-underline-offset:5px}
+.signal:hover,.signal:focus-visible{color:white;text-shadow:0 0 8px #87befd}
+#screen-fx{position:fixed;inset:10vh 2vw auto auto;margin:0;width:min(320px,95vw);padding:18px;
+ background:#0c1a28;color:#e5effb;border:1px solid #567998;border-radius:6px;box-shadow:0 10px 38px #0009}
+#screen-fx label{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#screen-fx input{accent-color:#9acbfc}
+#screen-fx input[type=range]{width:100%;margin:16px 0}
+#screen-fx output{font:1.05em Consolas,monospace;color:#add8ff}
+@media(max-width:700px){header .signal{display:none}}
+</style>
+<div id="screen-fx" popover lang="en">
+ <label for="screen-strength">Terminal effect <output id="screen-value"></output></label>
+ <input id="screen-strength" type="range" min="0" max="100" step="1">
+ <label>Enabled<input type="checkbox" id="screen-enabled"></label>
+ <div id="audio-panel" hidden>
+  <hr><label for="volume">Connection sound <output id="audio-value"></output></label>
+  <input id="volume" type="range" min="0" max="100">
+  <label>Enabled<input type="checkbox" id="sound-on"></label>
+ </div>
+</div>
+<script>
+(()=>{
+ const root=document.documentElement,panel=document.getElementById('screen-fx');
+ const slider=document.getElementById('screen-strength'),toggle=document.getElementById('screen-enabled');
+ const key='efir.demo.display.v2';
+ let strength=48,enabled=true,loop=0,amount=0;
+ try{
+  let saved=window.efirDisplay||JSON.parse(localStorage.getItem(key));
+  if(!saved){
+   saved=JSON.parse(localStorage.getItem('efir.demo.display.v1'));
+   if(saved)saved.strength=Math.max(1,Math.round(saved.strength*.8));
+  }
+  if(saved&&Number.isInteger(saved.strength)&&saved.strength>0&&saved.strength<=100){
+   strength=saved.strength;enabled=saved.enabled===true;
+  }
+ }catch{}
+ const noise=document.createElement('canvas');
+ noise.id='tracking-layer';noise.width=768;noise.height=512;noise.setAttribute('aria-hidden','true');
+ const ctx=noise.getContext('2d'),tile=document.createElement('canvas');
+ tile.width=256;tile.height=128;
+ const buf=tile.getContext('2d'),im=buf.createImageData(tile.width,tile.height);
+ let tearAt=performance.now()+3200,tearEnd=0;
+ function frame(){
+  if(document.hidden){root.classList.remove('tracking');return}
+  const modal=document.querySelector('#modes[open]'),host=modal||document.body;
+  if(noise.parentElement!==host)host.append(noise);
+  const t=performance.now(),rand=Math.random;
+  // Regenerate a small tile. The moving tracking bands span the entire viewport.
+  for(let i=0;i<im.data.length;i+=4){
+   const b=rand()*256|0;
+   im.data[i]=im.data[i+1]=im.data[i+2]=b;im.data[i+3]=b&7;
+  }
+  buf.putImageData(im,0,0);
+  ctx.clearRect(0,0,768,512);
+  ctx.fillStyle=ctx.createPattern(tile,'repeat');ctx.fillRect(0,0,768,512);
+  const y=(t*.046+75)%620-54;
+  const band=ctx.createLinearGradient(0,y-18,0,y+18);
+  band.addColorStop(0,'#769ec000');band.addColorStop(.52,'#9ccfff12');band.addColorStop(1,'#789dc000');
+  ctx.fillStyle=band;ctx.fillRect(0,y-18,768,36);
+  const burst=Math.max(0,Math.sin(t*.0023));
+  for(let j=0;j<3;j++){
+   const line=(y+179*j+rand()*1.5)%540;
+   ctx.fillStyle='rgba(180,212,255,'+(.03+burst*.1)+')';
+   for(let x=rand()*70;x<768;x+=4+rand()*86)ctx.fillRect(x,line+rand()*.65,2+rand()*44,.7);
+  }
+  if(!modal&&t>=tearAt){
+   const dx=(rand()<.5?1:-1)*amount/100;
+   document.getElementById('slice').setAttribute('y',(8+rand()*83)+'%');
+   document.getElementById('slice').setAttribute('height',(.55+rand()*1.15)+'%');
+   document.getElementById('redshift').setAttribute('dx',dx*7);
+   document.getElementById('blueshift').setAttribute('dx',dx*4);
+   document.getElementById('tear-alpha').setAttribute('slope',Math.min(1,amount/65));
+   tearEnd=t+115;tearAt=t+4200+rand()*4100;
+  }
+  root.classList.toggle('tracking',!modal&&t<tearEnd);
+ }
+ function update(save,preview){
+  amount=preview??(enabled?strength:0);
+  if(amount&&!loop){frame();loop=setInterval(frame,90)}
+  if(!amount){clearInterval(loop);loop=0;noise.remove();root.classList.remove('tracking')}
+  root.toggleAttribute('data-terminal-off',!amount);
+  root.style.setProperty('--terminal',String(amount/100));
+  root.style.setProperty('--bloom',String(amount*.003));
+  slider.value=amount;
+  toggle.checked=enabled;
+  document.getElementById('screen-value').value=amount+'%';
+  if(save&&window.efirDisplay){
+   window.efirControl('crt:'+(enabled?strength:-strength));
+  }else if(save)try{localStorage.setItem(key,JSON.stringify({strength,enabled}))}catch{}
+ }
+ window.efirPreviewCRT=n=>update(false,n);
+ slider.oninput=()=>{enabled=+slider.value>0;if(enabled)strength=+slider.value;update(false)};
+ slider.onchange=()=>update(true);
+ toggle.onchange=()=>{enabled=toggle.checked;update(true)};
+ if(window.efirDisplay){
+  const audio=document.getElementById('volume'),sound=document.getElementById('sound-on');
+  let value=window.efirDisplay.volume??28;
+  document.getElementById('audio-panel').hidden=false;
+  function refresh(save){
+   sound.checked=value>0;audio.value=Math.max(0,value);
+   document.getElementById('audio-value').value=audio.value+'%';
+   if(save)window.efirControl('volume:'+value);
+  }
+  audio.oninput=()=>{value=+audio.value||-Math.abs(value);refresh(true)};
+  sound.onchange=()=>{value=-value;refresh(true)};refresh(false);
+ }
+ const signal=document.querySelector('.signal'),logo=document.querySelector('.logo');
+ for(const trigger of [signal,logo]){
+  trigger.setAttribute('role','button');trigger.setAttribute('tabindex','0');
+  trigger.setAttribute('aria-controls',panel.id);
+  trigger.setAttribute('aria-label','Terminal effect');
+  trigger.setAttribute('title','Terminal effect · 0–100%');
+  trigger.style.cursor='pointer';
+  trigger.onclick=()=>panel.togglePopover?panel.togglePopover():panel.hidden=!panel.hidden;
+  trigger.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();trigger.onclick()}};
+ }
+ if(!panel.togglePopover)panel.hidden=true;
+ else panel.ontoggle=()=>{for(const t of [signal,logo])t.setAttribute('aria-expanded',panel.matches(':popover-open'))};
+ update(false);
+})();
+</script>
