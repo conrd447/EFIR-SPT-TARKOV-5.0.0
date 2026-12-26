@@ -133,9 +133,7 @@ internal sealed class RadioPanel : IDisposable
     {
         if(command=="close")
         {
-            Toggle();
-            var inventory=screen.GetComponentInParent<EFT.UI.InventoryScreen>();
-            if(inventory)inventory.ShowTab(EFT.UI.EInventoryTab.Gear);
+            SetOpen(false);
             return;
         }
         if(command.StartsWith("journal:") && open)
@@ -151,10 +149,10 @@ internal sealed class RadioPanel : IDisposable
             var toggle=target && target!.gameObject.activeInHierarchy?target.SpawnedObject:null;
             if(toggle && toggle!.IsInteractable())
             {
-                Toggle();
+                SetOpen(false);
                 toggle.isOn=true;
             }
-            else if(command=="journal:all")Toggle();
+            else if(command=="journal:all")SetOpen(false);
             else {notice="This section is unavailable in the journal";refresh=0;}
             return;
         }
@@ -180,7 +178,7 @@ internal sealed class RadioPanel : IDisposable
         var bounds=host.rect;
         var rect=launcher.transform.Cast<RectTransform>();
         const float width=126, height=36;
-        float x=12, y=Math.Max(0,bounds.height-height-10);
+        float x=12, y=Math.Max(0,bounds.height-height-10), scale=1;
         var daily=screen._dailyQuestsToggleSpawner;
         if(daily && daily.gameObject.activeInHierarchy)
         {
@@ -194,12 +192,14 @@ internal sealed class RadioPanel : IDisposable
                 var left=host.InverseTransformPoint(other.TransformPoint(other.rect.xMin,other.rect.center.y,0));
                 if(Math.Abs(left.y-edge.y)<height && left.x>=edge.x-1)limit=Math.Min(limit,left.x-6);
             }
-            if(start+width<=limit && start>=bounds.xMin && edge.y<=bounds.yMax && edge.y>=bounds.yMin)
+            if(start+80<=limit && start>=bounds.xMin && edge.y<=bounds.yMax && edge.y>=bounds.yMin)
             {
+                scale=Math.Min(1,(limit-start)/width);
                 x=start-bounds.xMin;
-                y=Math.Max(0,bounds.yMax-edge.y-height/2);
+                y=Math.Max(0,bounds.yMax-edge.y-height*scale/2);
             }
         }
+        rect.localScale=Vector3.one*scale;
         rect.anchoredPosition=new Vector2(x,-y);
     }
 
@@ -215,10 +215,14 @@ internal sealed class RadioPanel : IDisposable
             root.AddComponent<GraphicRaycaster>();
             font=Resources.GetBuiltinResource(Il2CppType.Of<Font>(),"LegacyRuntime.ttf").Cast<Font>();
             if(!font)throw new InvalidOperationException("Unity UI font unavailable");
-            var launch=ButtonAt(tasks.gameObject,"EFIR",12,0,126,36,()=>Toggle());
+            var launch=ButtonAt(tasks.gameObject,"EFIR",12,0,126,36,()=>SetOpen(true));
             launcher=launch.Background.gameObject;
             launch.Label.alignment=TextAnchor.MiddleCenter;
+            launcher.name="EFIR.Tab";
             launch.Background.color=Focus;
+            var accent=Node(launcher,"Underline",0,34,126,2).gameObject.AddComponent<Image>();
+            accent.color=Ice;
+            accent.raycastTarget=false;
             launcher.AddComponent<LayoutElement>().ignoreLayout=true;
             LayoutRadio();
             var shade=Node(root,"Modal",0,0,0,0);
@@ -228,6 +232,7 @@ internal sealed class RadioPanel : IDisposable
             window=shade.gameObject;
             window.AddComponent<Image>().color=new Color(.02f,.045f,.075f,1);
             window.SetActive(false);
+            root.SetActive(false);
         }
         catch { Dispose(); throw; }
     }
@@ -275,12 +280,14 @@ internal sealed class RadioPanel : IDisposable
         return (label,image);
     }
 
-    private void Toggle()
+    private void SetOpen(bool value)
     {
-        open=!open;
+        if(open==value)return;
+        open=value;
         retries=0;
         refresh=0;
         launcher.SetActive(!open);
+        root.SetActive(open);
         if(open)RadioFeedback.Enter();
         else {RadioFeedback.Leave();operation=null;inFlight=null;}
         if(!open)
@@ -297,16 +304,15 @@ internal sealed class RadioPanel : IDisposable
     {
         if(profileKey!=profile.Pointer)
         {
-            if(open)Toggle();
+            if(open)SetOpen(false);
             profileKey=profile.Pointer;
-            Toggle();
             ReleaseObjective();
             requests.Detach();
             requests=new();
             notice="Select an active task to hand over items";
             entries=[];
         }
-        canvas.scaleFactor=Math.Max(.1f,Math.Min(Screen.width/1440f,Screen.height/900f));
+        if(open)canvas.scaleFactor=Math.Max(.1f,Math.Min(Screen.width/1440f,Screen.height/900f));
         controller=live;
         if(!open && Time.unscaledTime>=nextLayout){nextLayout=Time.unscaledTime+.5f;LayoutRadio();}
         if(requests.Poll() is {} result)
@@ -356,16 +362,22 @@ internal sealed class RadioPanel : IDisposable
             web?.Dispose();
             web=null;
             // Retry the same embedded page once. Leave the stock journal accessible on failure.
-            if(++retries>1)Toggle();
+            if(++retries>1)SetOpen(false);
         }
     }
 
     public void Dispose()
     {
-        ReleaseObjective();
         RadioFeedback.Leave();
         requests.Detach();
-        web?.Dispose();web=null;batch.Clear();
+        batch.Clear();
+        // A picker may already have been destroyed by EFT on a scene transition.
+        // Still release the browser and the overlay in that case.
+        try { ReleaseObjective(); }
+        catch(Exception e){Plugin.Logger.LogWarning("Efir: closing handover: "+e.Message);}
+        try { web?.Dispose(); }
+        catch(Exception e){Plugin.Logger.LogWarning("Efir: closing web view: "+e.Message);}
+        web=null;
         if(launcher){launcher.SetActive(false); UObject.Destroy(launcher);}
         if(root){ root.SetActive(false); UObject.Destroy(root); }
         actions.Clear();

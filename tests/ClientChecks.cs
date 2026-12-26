@@ -28,14 +28,17 @@ internal static class ClientChecks
         var external=md.TypeReferences.Select(t=>md.GetString(md.GetTypeReference(t).Name)).ToHashSet();
         Check(external.Contains("TasksScreen") && types.Any(t=>md.GetString(t.Name)=="TasksListener")
             && !external.Any(name=>name.Contains("Hideout") || name=="KeyCode"),"Tasks screen only");
-        Check(md.GetAssemblyDefinition().Version==new Version(1,0,0,0),"client version");
+        Check(md.GetAssemblyDefinition().Version==new Version(1,0,2,0),"client version");
+        Check(external.Contains("CommonUI") && methods.Contains("get_InventoryScreen") &&
+            methods.Contains("get__tasksScreen"),"use EFT inventory UI references");
+        ListenerChecks.Run(Check);
         var plugin=types.Single(t=>md.GetString(t.Name)=="Plugin");
         Check(md.GetString(md.GetTypeReference((TypeReferenceHandle)plugin.BaseType).Name)=="BasePlugin" &&
             plugin.GetCustomAttributes().Any(h=>{
                 var ctor=md.GetCustomAttribute(h).Constructor;
                 if(ctor.Kind!=HandleKind.MemberReference)return false;
                 var blob=md.GetBlobReader(md.GetCustomAttribute(h).Value);
-                if(blob.ReadUInt16()!=1 || blob.ReadSerializedString()!="com.konjak.efir" || blob.ReadSerializedString()!="EFIR" || blob.ReadSerializedString()!="1.0.0")return false;
+                if(blob.ReadUInt16()!=1 || blob.ReadSerializedString()!="com.konjak.efir" || blob.ReadSerializedString()!="EFIR" || blob.ReadSerializedString()!="1.0.2")return false;
                 var parent=md.GetMemberReference((MemberReferenceHandle)ctor).Parent;
                 return parent.Kind==HandleKind.TypeReference &&
                     md.GetString(md.GetTypeReference((TypeReferenceHandle)parent).Name)=="BepInPlugin";
@@ -114,7 +117,7 @@ internal static class ClientChecks
             c.Places,[],false,null,new(),false)).ToArray();
         var preview=LiveState.InitialPage(html.Replace("<script>const cards=", "<script>window.efirPreview=true;const cards="),
             LiveState.Serialize(previewRows,false,false,"Offline catalog · All templates · No profile connected"));
-        File.WriteAllText("out/Catalog.html",preview.Replace("Back to Gear","Reset filters"));
+        File.WriteAllText("out/Catalog.html",preview.Replace("Back to Tasks","Reset filters"));
         var ragman=catalog.Where(c=>c.TraderName=="Ragman"&&!c.Story).Take(14).Append(catalog.Single(c=>c.Title=="Dressed to Kill")).Distinct().ToList();
         var viewStates=ragman.ToDictionary(c=>c.Id,c=>new State(2,new()));
         viewStates[cards[0].Id]=new(4,new());
@@ -123,6 +126,7 @@ internal static class ClientChecks
         var harness=html.Replace("<script>const cards=","<script>"+File.ReadAllText("tests/restore-bridge.js")+"\nconst cards=");
         File.WriteAllText("out/restore-bridge.html",LiveState.InitialPage(harness,restore));
         Check(!methods.Contains("GetAudioClip")&&html.Contains("DOMContentLoaded")&&!html.Contains("efirPainted"),"DOM-ready bridge and no stripped Unity audio calls");
+        Check(html.Contains("Back to Tasks") && !methods.Contains("ShowTab"),"close returns to current Tasks page");
         var captured=LiveState.InitialPage(html,sampleExtra);
         var game=captured.Replace("<script>const cards=", "<script>window.efirDisplay={volume:28,strength:48,enabled:true};const cards=");
         File.WriteAllText("out/in-game-test.html",game.Replace("</body>","<script>"+File.ReadAllText("tests/in-game.test.js")+"</script></body>"));

@@ -33,7 +33,7 @@ document.addEventListener('change',e=>{
 const now=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const tick=()=>document.querySelector('time').textContent=now();
 tick();setInterval(tick,10000);
-$('reset').textContent='Back to Gear';
+$('reset').textContent='Back to Tasks';
 $('notice').textContent='Reading journal…';
 function button(key,value,label,cls='',disabled=false){
  return '<button data-'+key+'="'+esc(value)+'" class="'+cls+'"'+(disabled?' disabled':'')+'>'+label+'</button>';

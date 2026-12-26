@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><Compile Include="../plugin/TasksListener.cs"/></ItemGroup>
   <ItemGroup><Compile Include="../plugin/LocalResources.cs"/><Compile Include="../plugin/RadioSettings.cs"/><Compile Include="../plugin/LiveState.cs"/><Compile Include="../plugin/RadioModel.cs"/><Compile Include="../client/Interchange.cs"/><ProjectReference Include="../server/Efir.csproj"/></ItemGroup>
 </Project>

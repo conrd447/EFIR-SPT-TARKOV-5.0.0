@@ -253,7 +253,7 @@ static void Check(string root)
     var shared=File.ReadAllText("client/modes.js").Split("function snapshot()")[0];
     var liveScript=File.ReadAllText("client/live.js")+"\nif(window.efirDisplay){\nconst balance="+
         File.ReadAllText("config/progression.json")+";\n"+shared+File.ReadAllText("client/live-modes.js")+"\n}";
-    string Render(string template)=>template.Replace("/*SCRIPT*/",liveScript).Replace("Offline demo · Progress lasts until reload","EFIR · SPT").Replace("Reset demo","Back to Gear")
+    string Render(string template)=>template.Replace("/*SCRIPT*/",liveScript).Replace("Offline demo · Progress lasts until reload","EFIR · SPT").Replace("Reset demo","Back to Tasks")
         .Replace("</body>",File.ReadAllText("client/terminal.html")+"</body>");
     File.WriteAllText("out/Live.html",Render(shell));
     foreach(var dir in Directory.GetDirectories(root+"/SPT_Data/database/traders")){

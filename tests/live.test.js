@@ -75,7 +75,7 @@ try{
  check(!document.querySelector('[data-act=accept]'),'no blocked accept');
  check(document.querySelector('#detail p').textContent===medical.brief.replaceAll('\r\n','\n'),'full English description');
  check(briefText('<b>note</b><img>')==='<b>note</b>&lt;img&gt;','safe journal markup');
- check($('reset').textContent==='Back to Gear'&&$('reset').getBoundingClientRect().bottom<=innerHeight,'visible return');
+ check($('reset').textContent==='Back to Tasks'&&$('reset').getBoundingClientRect().bottom<=innerHeight,'visible return');
  check(!/[а-яё]/i.test(JSON.stringify(cards)),'English catalog');
  click('[data-card="'+cans.id+'"]');
  click('#reset');
